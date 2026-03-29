@@ -11,9 +11,11 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import dev.kai.anti_vmbank.R
 import dev.kai.anti_vmbank.data.TransferResult
 import dev.kai.anti_vmbank.databinding.FragmentTransferBinding
+import dev.kai.anti_vmbank.security.AntiVMManager
 import dev.kai.anti_vmbank.util.BankFormatters
 import java.text.NumberFormat
 import java.util.Locale
@@ -96,6 +98,11 @@ class TransferFragment : Fragment() {
     }
 
     private fun handleTransfer() {
+        if (AntiVMManager.shouldBlockSensitiveAction()) {
+            navigateToSecurityBlock()
+            return
+        }
+
         clearFieldErrors()
 
         val recipientName = binding.inputRecipientName.text?.toString()?.trim().orEmpty()
@@ -133,10 +140,18 @@ class TransferFragment : Fragment() {
                 Toast.makeText(requireContext(), getString(R.string.transfer_success), Toast.LENGTH_SHORT).show()
             }
 
+            TransferResult.BlockedBySecurity -> navigateToSecurityBlock()
+
             TransferResult.InvalidRecipientName -> binding.layoutRecipientName.error = getString(R.string.transfer_error_name)
             TransferResult.InvalidRecipientAccount -> binding.layoutRecipientAccount.error = getString(R.string.transfer_error_account_format)
             TransferResult.InvalidAmount -> binding.layoutAmount.error = getString(R.string.transfer_error_amount_format)
             TransferResult.InsufficientBalance -> binding.layoutAmount.error = getString(R.string.transfer_error_balance)
+        }
+    }
+
+    private fun navigateToSecurityBlock() {
+        if (findNavController().currentDestination?.id != R.id.securityBlockFragment) {
+            findNavController().navigate(R.id.securityBlockFragment)
         }
     }
 

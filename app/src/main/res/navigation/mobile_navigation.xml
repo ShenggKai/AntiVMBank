@@ -22,4 +22,16 @@
         android:name="dev.kai.anti_vmbank.ui.history.HistoryFragment"
         android:label="@string/title_history"
         tools:layout="@layout/fragment_history" />
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="dev.kai.anti_vmbank.ui.dashboard.DashboardFragment"
+        android:label="@string/dashboard_title"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/securityBlockFragment"
+        android:name="dev.kai.anti_vmbank.ui.security.SecurityBlockFragment"
+        android:label="@string/security_block_title"
+        tools:layout="@layout/fragment_security_block" />
 </navigation>

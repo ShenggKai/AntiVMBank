@@ -25,9 +25,13 @@
             android:orientation="horizontal">
 
             <ImageView
+                android:id="@+id/buttonHomeIcon"
                 android:layout_width="38dp"
                 android:layout_height="38dp"
                 android:background="@drawable/header_icon_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/title_home"
                 android:padding="9dp"
                 android:src="@drawable/home"
                 android:tint="@color/bank_primary" />

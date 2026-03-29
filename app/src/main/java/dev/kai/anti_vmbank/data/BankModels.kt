@@ -22,4 +22,5 @@ sealed class TransferResult {
     data object InvalidRecipientAccount : TransferResult()
     data object InvalidAmount : TransferResult()
     data object InsufficientBalance : TransferResult()
+    data object BlockedBySecurity : TransferResult()
 }

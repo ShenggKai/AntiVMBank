@@ -3,6 +3,7 @@ package dev.kai.anti_vmbank.data
 import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import dev.kai.anti_vmbank.security.AntiVMManager
 import java.util.UUID
 
 object BankRepository {
@@ -29,6 +30,10 @@ object BankRepository {
         amount: Long,
         note: String
     ): TransferResult {
+        if (AntiVMManager.shouldBlockSensitiveAction()) {
+            return TransferResult.BlockedBySecurity
+        }
+
         val currentState = stateLiveData.value ?: return TransferResult.InvalidAmount
         val normalizedAccount = recipientAccount.filter(Char::isDigit)
 
