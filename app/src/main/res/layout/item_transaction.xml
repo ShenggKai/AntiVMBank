@@ -30,7 +30,7 @@
                 android:textColor="@color/bank_text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                tools:text="Trần Thảo Vy" />
+                />
 
             <TextView
                 android:id="@+id/transactionStatus"
@@ -40,7 +40,7 @@
                 android:textColor="@color/bank_success"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                tools:text="Đã chuyển" />
+                />
         </LinearLayout>
 
         <TextView
@@ -50,7 +50,7 @@
             android:layout_marginTop="6dp"
             android:textColor="@color/bank_text_secondary"
             android:textSize="13sp"
-            tools:text="TK 9988776655" />
+            />
 
         <TextView
             android:id="@+id/transactionAmount"
@@ -60,7 +60,7 @@
             android:textColor="@color/bank_primary"
             android:textSize="18sp"
             android:textStyle="bold"
-            tools:text="-350.000 đ" />
+            />
 
         <TextView
             android:id="@+id/transactionNote"
@@ -69,7 +69,7 @@
             android:layout_marginTop="8dp"
             android:textColor="@color/bank_text_secondary"
             android:textSize="13sp"
-            tools:text="Nội dung: Tiền ăn trưa" />
+            />
 
         <TextView
             android:id="@+id/transactionTime"
@@ -78,7 +78,7 @@
             android:layout_marginTop="6dp"
             android:textColor="@color/bank_text_secondary"
             android:textSize="12sp"
-            tools:text="Thời gian: 12:30 29/03/2026" />
+            />
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

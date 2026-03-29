@@ -4,14 +4,11 @@
     <string name="title_transfer">Chuyển tiền</string>
     <string name="title_history">Lịch sử</string>
     <string name="home_title">Tổng quan tài khoản</string>
-    <string name="home_subtitle">Số dư, số tài khoản và giao dịch gần đây</string>
     <string name="home_account_holder">Chủ tài khoản</string>
     <string name="home_account_number">Số tài khoản</string>
     <string name="home_balance">Số dư khả dụng</string>
     <string name="home_recent_transactions">Giao dịch gần đây</string>
     <string name="home_empty_transactions">Chưa có giao dịch gần đây</string>
-    <string name="transfer_intro">Nhập thông tin người nhận và xác nhận để thực hiện giao dịch.</string>
-    <string name="transfer_subtitle">Kiểm tra lại tên, số tài khoản và số tiền trước khi xác nhận.</string>
     <string name="transfer_available_balance">Số dư hiện tại</string>
     <string name="transfer_recipient_name">Tên người nhận</string>
     <string name="transfer_recipient_account">Số tài khoản nhận</string>
@@ -27,7 +24,6 @@
     <string name="transfer_error_amount_format">Số tiền phải lớn hơn 0</string>
     <string name="transfer_error_balance">Số dư không đủ để thực hiện giao dịch</string>
     <string name="history_title">Lịch sử chuyển khoản</string>
-    <string name="history_subtitle">Danh sách giao dịch gần nhất được lưu cục bộ trên máy</string>
     <string name="history_empty">Chưa có giao dịch nào</string>
     <string name="history_count_format">%1$d giao dịch</string>
     <string name="transaction_account_prefix">STK</string>

@@ -31,38 +31,15 @@
                 android:src="@drawable/money_wings"
                 android:tint="@color/bank_primary" />
 
-            <LinearLayout
-                android:layout_width="0dp"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/title_transfer"
-                    android:textColor="@color/bank_text_primary"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/transfer_subtitle"
-                    android:textColor="@color/bank_text_secondary"
-                    android:textSize="14sp" />
-            </LinearLayout>
+                android:text="@string/title_transfer"
+                android:textColor="@color/bank_text_primary"
+                android:textSize="24sp"
+                android:textStyle="bold" />
         </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/transfer_intro"
-            android:textColor="@color/bank_text_secondary"
-            android:textSize="14sp" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -94,8 +71,7 @@
                     android:layout_marginTop="4dp"
                     android:textColor="@color/bank_primary"
                     android:textSize="24sp"
-                    android:textStyle="bold"
-                    tools:text="25.480.000 đ" />
+                    android:textStyle="bold" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/layoutRecipientName"
@@ -174,9 +150,9 @@
                         android:id="@+id/inputNote"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:gravity="top"
                         android:inputType="textCapSentences"
                         android:minLines="2"
-                        android:gravity="top"
                         android:singleLine="false" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -187,8 +163,8 @@
                     android:layout_marginTop="20dp"
                     android:text="@string/transfer_confirm"
                     android:textAllCaps="false"
-                    app:cornerRadius="18dp"
-                    app:backgroundTint="@color/bank_primary" />
+                    app:backgroundTint="@color/bank_primary"
+                    app:cornerRadius="18dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
