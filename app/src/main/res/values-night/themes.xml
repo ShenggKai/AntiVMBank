@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.AntiVMBank" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/bank_primary</item>
+        <item name="colorPrimaryVariant">@color/bank_primary_variant</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/bank_secondary</item>
+        <item name="colorSecondaryVariant">@color/bank_accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/bank_surface</item>
+        <item name="android:colorBackground">@color/bank_background</item>
+        <item name="android:statusBarColor">@color/bank_background</item>
+        <item name="android:navigationBarColor">@color/bank_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

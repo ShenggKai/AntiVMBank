@@ -1,0 +1,31 @@
+{
+  "ownerName": "Nguyễn Văn Minh",
+  "accountNumber": "0123456789",
+  "balance": 25480000,
+  "transactions": [
+    {
+      "id": "TXN-001",
+      "recipientName": "Trần Thảo Vy",
+      "recipientAccount": "9988776655",
+      "amount": 350000,
+      "note": "Tiền ăn trưa",
+      "timestamp": 1742889600000
+    },
+    {
+      "id": "TXN-002",
+      "recipientName": "Cửa hàng tiện lợi",
+      "recipientAccount": "1002003004",
+      "amount": 82000,
+      "note": "Thanh toán mua hàng",
+      "timestamp": 1742803200000
+    },
+    {
+      "id": "TXN-003",
+      "recipientName": "Nguyễn Hải Nam",
+      "recipientAccount": "8899001122",
+      "amount": 1250000,
+      "note": "Hoàn tiền đặt cọc",
+      "timestamp": 1742716800000
+    }
+  ]
+}
