@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.fragment.findNavController
 import dev.kai.anti_vmbank.R
 import dev.kai.anti_vmbank.data.BankTransaction
 import dev.kai.anti_vmbank.databinding.FragmentHomeBinding
@@ -34,17 +33,9 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: android.os.Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.buttonTransfer.setOnClickListener {
-            findNavController().navigate(R.id.navigation_transfer)
-        }
-
-        binding.buttonHistory.setOnClickListener {
-            findNavController().navigate(R.id.navigation_history)
-        }
-
         viewModel.bankState.observe(viewLifecycleOwner) { state ->
             binding.textAccountHolderValue.text = state.ownerName
-            binding.textAccountNumberValue.text = state.accountNumber
+            binding.textAccountNumberValue.text = BankFormatters.formatAccountNumber(state.accountNumber)
             binding.textBalanceValue.text = BankFormatters.formatMoney(state.balance)
             renderRecentTransactions(state.transactions.take(3))
         }
@@ -64,7 +55,7 @@ class HomeFragment : Fragment() {
 
             itemBinding.transactionStatus.text = getString(R.string.transaction_outgoing)
             itemBinding.transactionName.text = transaction.recipientName
-            itemBinding.transactionAccount.text = "${getString(R.string.transaction_account_prefix)} ${transaction.recipientAccount}"
+            itemBinding.transactionAccount.text = "${getString(R.string.transaction_account_prefix)} ${BankFormatters.formatAccountNumber(transaction.recipientAccount)}"
             itemBinding.transactionAmount.text = "-${BankFormatters.formatMoney(transaction.amount)}"
             itemBinding.transactionNote.text = "${getString(R.string.transaction_note_prefix)}: ${transaction.note}"
             itemBinding.transactionTime.text = "${getString(R.string.transaction_time_prefix)}: ${BankFormatters.formatTime(transaction.timestamp)}"

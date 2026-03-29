@@ -37,16 +37,18 @@ object BankRepository {
         note: String
     ): TransferResult {
         val currentState = stateLiveData.value ?: return TransferResult.InvalidAmount
+        val normalizedAccount = recipientAccount.filter(Char::isDigit)
 
         if (recipientName.isBlank()) return TransferResult.InvalidRecipientName
-        if (recipientAccount.isBlank()) return TransferResult.InvalidRecipientAccount
+        if (normalizedAccount.isBlank()) return TransferResult.InvalidRecipientAccount
+        if (normalizedAccount.length !in 8..16) return TransferResult.InvalidRecipientAccount
         if (amount <= 0L) return TransferResult.InvalidAmount
         if (amount > currentState.balance) return TransferResult.InsufficientBalance
 
         val transaction = BankTransaction(
             id = UUID.randomUUID().toString(),
             recipientName = recipientName,
-            recipientAccount = recipientAccount,
+            recipientAccount = normalizedAccount,
             amount = amount,
             note = note.ifBlank { "Chuyển khoản" },
             timestamp = System.currentTimeMillis()

@@ -7,7 +7,10 @@
     android:background="@color/bank_background"
     android:fillViewport="true"
     android:clipToPadding="false"
-    android:padding="20dp"
+    android:paddingStart="20dp"
+    android:paddingTop="28dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="28dp"
     tools:context=".ui.home.HomeFragment">
 
     <LinearLayout
@@ -15,31 +18,52 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/textGreeting"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/home_greeting"
-            android:textColor="@color/bank_text_secondary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="@string/home_account_section"
-            android:textColor="@color/bank_text_primary"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            <ImageView
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/header_icon_bg"
+                android:padding="9dp"
+                android:src="@drawable/home"
+                android:tint="@color/bank_primary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_title"
+                    android:textColor="@color/bank_text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/home_subtitle"
+                    android:textColor="@color/bank_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             app:cardBackgroundColor="@color/bank_surface"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="2dp"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="3dp"
             app:strokeColor="@color/bank_divider"
             app:strokeWidth="1dp">
 
@@ -103,7 +127,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textColor="@color/bank_primary"
-                    android:textSize="28sp"
+                    android:textSize="30sp"
                     android:textStyle="bold"
                     tools:text="25.480.000 đ" />
             </LinearLayout>
@@ -112,47 +136,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="@string/home_actions"
-            android:textColor="@color/bank_text_primary"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/buttonTransfer"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_weight="1"
-                android:text="@string/button_transfer"
-                android:textAllCaps="false"
-                app:cornerRadius="18dp"
-                app:backgroundTint="@color/bank_primary"
-                app:rippleColor="@color/bank_secondary" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/buttonHistory"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="12dp"
-                android:layout_weight="1"
-                android:text="@string/button_history"
-                android:textAllCaps="false"
-                app:cornerRadius="18dp"
-                app:strokeColor="@color/bank_divider"
-                app:strokeWidth="1dp" />
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:text="@string/home_recent_transactions"
             android:textColor="@color/bank_text_primary"
             android:textSize="18sp"

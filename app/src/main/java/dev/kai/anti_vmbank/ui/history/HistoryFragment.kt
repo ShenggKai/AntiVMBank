@@ -54,7 +54,7 @@ class HistoryFragment : Fragment() {
 
             itemBinding.transactionStatus.text = getString(R.string.transaction_outgoing)
             itemBinding.transactionName.text = transaction.recipientName
-            itemBinding.transactionAccount.text = "${getString(R.string.transaction_account_prefix)} ${transaction.recipientAccount}"
+            itemBinding.transactionAccount.text = "${getString(R.string.transaction_account_prefix)} ${BankFormatters.formatAccountNumber(transaction.recipientAccount)}"
             itemBinding.transactionAmount.text = "-${BankFormatters.formatMoney(transaction.amount)}"
             itemBinding.transactionNote.text = "${getString(R.string.transaction_note_prefix)}: ${transaction.note}"
             itemBinding.transactionTime.text = "${getString(R.string.transaction_time_prefix)}: ${BankFormatters.formatTime(transaction.timestamp)}"
