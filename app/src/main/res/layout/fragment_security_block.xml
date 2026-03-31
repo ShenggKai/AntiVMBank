@@ -26,9 +26,13 @@
             android:padding="28dp">
 
             <ImageView
+                android:id="@+id/buttonSecurityIcon"
                 android:layout_width="72dp"
                 android:layout_height="72dp"
                 android:background="@drawable/header_icon_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/security_block_icon_desc"
                 android:padding="18dp"
                 android:src="@drawable/time_past"
                 android:tint="@color/bank_error" />

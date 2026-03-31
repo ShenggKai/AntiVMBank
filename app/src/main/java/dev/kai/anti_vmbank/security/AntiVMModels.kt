@@ -24,13 +24,20 @@ enum class DetectionGroup {
     TELEPHONY
 }
 
+enum class SignalStrength {
+    STRONG,
+    WEAK
+}
+
 data class DetectionCheckResult(
     val group: DetectionGroup,
     val name: String,
     val result: Boolean,
     val score: Double,
     val weight: Double,
-    val timeMs: Long
+    val timeMs: Long,
+    val signalStrength: SignalStrength = SignalStrength.WEAK,
+    val hardRule: Boolean = false
 )
 
 data class DetectionGroupResult(
@@ -49,5 +56,9 @@ data class DetectionResult(
     val durationMs: Long,
     val blocked: Boolean,
     val disabled: Boolean,
-    val bypassEnabled: Boolean
+    val bypassEnabled: Boolean,
+    val triggeredHardRule: Boolean = false,
+    val hardRuleReason: String? = null,
+    val strongSignalCount: Int = 0,
+    val weakSignalCount: Int = 0
 )

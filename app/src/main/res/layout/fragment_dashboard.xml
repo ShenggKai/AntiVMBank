@@ -139,49 +139,114 @@
                     android:layout_marginTop="14dp"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/textBuildScore"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardBuildSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/bank_text_secondary"
-                        android:textSize="14sp"
-                        tools:text="Build: 0.85" />
+                        android:layout_marginBottom="10dp"
+                        app:cardBackgroundColor="@color/bank_surface"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/bank_divider"
+                        app:strokeWidth="1dp">
 
-                    <TextView
-                        android:id="@+id/textArtifactScore"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/bank_text_secondary"
-                        android:textSize="14sp"
-                        tools:text="Artifact: 0.70" />
+                        <TextView
+                            android:id="@+id/textBuildScore"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="14dp"
+                            android:textColor="@color/bank_text_secondary"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="Build: 0.85" />
+                    </com.google.android.material.card.MaterialCardView>
 
-                    <TextView
-                        android:id="@+id/textHardwareScore"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardArtifactSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/bank_text_secondary"
-                        android:textSize="14sp"
-                        tools:text="Hardware: 0.30" />
+                        android:layout_marginBottom="10dp"
+                        app:cardBackgroundColor="@color/bank_surface"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/bank_divider"
+                        app:strokeWidth="1dp">
 
-                    <TextView
-                        android:id="@+id/textRuntimeScore"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/bank_text_secondary"
-                        android:textSize="14sp"
-                        tools:text="Runtime: 0.10" />
+                        <TextView
+                            android:id="@+id/textArtifactScore"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="14dp"
+                            android:textColor="@color/bank_text_secondary"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="Artifact: 0.70" />
+                    </com.google.android.material.card.MaterialCardView>
 
-                    <TextView
-                        android:id="@+id/textTelephonyScore"
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardHardwareSummary"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="@color/bank_text_secondary"
-                        android:textSize="14sp"
-                        tools:text="Telephony: 0.20" />
+                        android:layout_marginBottom="10dp"
+                        app:cardBackgroundColor="@color/bank_surface"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/bank_divider"
+                        app:strokeWidth="1dp">
+
+                        <TextView
+                            android:id="@+id/textHardwareScore"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="14dp"
+                            android:textColor="@color/bank_text_secondary"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="Hardware: 0.30" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardRuntimeSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="0dp"
+                        app:cardBackgroundColor="@color/bank_surface"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/bank_divider"
+                        app:strokeWidth="1dp">
+
+                        <TextView
+                            android:id="@+id/textRuntimeScore"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="14dp"
+                            android:textColor="@color/bank_text_secondary"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="Runtime: 0.10" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardTelephonySummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="@color/bank_surface"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/bank_divider"
+                        app:strokeWidth="1dp">
+
+                        <TextView
+                            android:id="@+id/textTelephonyScore"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="14dp"
+                            android:textColor="@color/bank_text_secondary"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="Telephony: 0.20" />
+                    </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

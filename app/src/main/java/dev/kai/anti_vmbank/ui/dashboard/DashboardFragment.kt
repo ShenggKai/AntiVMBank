@@ -6,10 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.card.MaterialCardView
 import dev.kai.anti_vmbank.R
 import dev.kai.anti_vmbank.databinding.FragmentDashboardBinding
 import dev.kai.anti_vmbank.databinding.ItemDetectionCheckBinding
@@ -96,6 +99,9 @@ class DashboardFragment : Fragment() {
         binding.textDashboardState.text = getString(
             R.string.dashboard_state_format,
             result.durationMs,
+            if (result.triggeredHardRule) getString(R.string.dashboard_flag_yes) else getString(R.string.dashboard_flag_no),
+            result.strongSignalCount,
+            result.weakSignalCount,
             if (result.disabled) getString(R.string.dashboard_flag_disabled) else getString(R.string.dashboard_flag_enabled),
             if (result.bypassEnabled) getString(R.string.dashboard_flag_bypass_on) else getString(R.string.dashboard_flag_bypass_off)
         )
@@ -132,6 +138,12 @@ class DashboardFragment : Fragment() {
         binding.textHardwareScore.text = formatGroup(result, DetectionGroup.HARDWARE)
         binding.textRuntimeScore.text = formatGroup(result, DetectionGroup.RUNTIME)
         binding.textTelephonyScore.text = formatGroup(result, DetectionGroup.TELEPHONY)
+
+        styleGroupSummaryRow(binding.cardBuildSummary, binding.textBuildScore, DetectionGroup.BUILD)
+        styleGroupSummaryRow(binding.cardArtifactSummary, binding.textArtifactScore, DetectionGroup.ARTIFACT)
+        styleGroupSummaryRow(binding.cardHardwareSummary, binding.textHardwareScore, DetectionGroup.HARDWARE)
+        styleGroupSummaryRow(binding.cardRuntimeSummary, binding.textRuntimeScore, DetectionGroup.RUNTIME)
+        styleGroupSummaryRow(binding.cardTelephonySummary, binding.textTelephonyScore, DetectionGroup.TELEPHONY)
     }
 
     private fun renderChecks(checks: List<DetectionCheckResult>) {
@@ -153,14 +165,48 @@ class DashboardFragment : Fragment() {
             itemBinding.textCheckDetails.text = getString(
                 R.string.dashboard_check_details_format,
                 check.group.name,
+                check.signalStrength.name,
                 check.result,
                 String.format(Locale.US, "%.2f", check.score),
                 String.format(Locale.US, "%.2f", check.weight),
                 check.timeMs
             )
 
+            styleCheckItem(itemBinding, check)
+
             binding.checkLogContainer.addView(itemBinding.root)
         }
+    }
+
+    private fun styleGroupSummaryRow(cardView: MaterialCardView, labelView: android.widget.TextView, group: DetectionGroup) {
+        val groupColor = groupColor(group)
+        cardView.setCardBackgroundColor(ColorUtils.setAlphaComponent(groupColor, 14))
+        cardView.strokeColor = ColorUtils.setAlphaComponent(groupColor, 90)
+        labelView.setTextColor(groupColor)
+    }
+
+    private fun styleCheckItem(itemBinding: ItemDetectionCheckBinding, check: DetectionCheckResult) {
+        val groupColor = groupColor(check.group)
+
+        itemBinding.root.setCardBackgroundColor(ContextCompat.getColor(requireContext(), R.color.bank_surface))
+        itemBinding.root.setStrokeColor(ColorUtils.setAlphaComponent(groupColor, 110))
+        itemBinding.viewCheckAccent.setBackgroundColor(groupColor)
+        itemBinding.textCheckGroupBadge.setBackgroundColor(groupColor)
+        itemBinding.textCheckGroupBadge.text = groupLabel(check.group)
+        itemBinding.textCheckGroupBadge.setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
+        itemBinding.textCheckName.setTextColor(groupColor)
+    }
+
+    private fun groupColor(group: DetectionGroup): Int {
+        val colorRes = when (group) {
+            DetectionGroup.BUILD -> R.color.bank_group_build
+            DetectionGroup.ARTIFACT -> R.color.bank_group_artifact
+            DetectionGroup.HARDWARE -> R.color.bank_group_hardware
+            DetectionGroup.RUNTIME -> R.color.bank_group_runtime
+            DetectionGroup.TELEPHONY -> R.color.bank_group_telephony
+        }
+
+        return ContextCompat.getColor(requireContext(), colorRes)
     }
 
     private fun formatGroup(result: DetectionResult, group: DetectionGroup): String {

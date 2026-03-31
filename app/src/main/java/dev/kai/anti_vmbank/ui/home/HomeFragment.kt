@@ -1,7 +1,6 @@
 package dev.kai.anti_vmbank.ui.home
 
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,19 +12,14 @@ import dev.kai.anti_vmbank.R
 import dev.kai.anti_vmbank.data.BankTransaction
 import dev.kai.anti_vmbank.databinding.FragmentHomeBinding
 import dev.kai.anti_vmbank.databinding.ItemTransactionBinding
+import dev.kai.anti_vmbank.util.SecretTapTracker
 import dev.kai.anti_vmbank.util.BankFormatters
 
 class HomeFragment : Fragment() {
 
-    private companion object {
-        const val SECRET_TAP_WINDOW_MS = 1_200L
-        const val SECRET_TAP_TARGET = 5
-    }
-
     private var _binding: FragmentHomeBinding? = null
     private lateinit var viewModel: HomeViewModel
-    private var secretTapCount = 0
-    private var secretTapStart = 0L
+    private lateinit var secretTapTracker: SecretTapTracker
 
     private val binding get() = _binding!!
 
@@ -36,6 +30,11 @@ class HomeFragment : Fragment() {
     ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         viewModel = ViewModelProvider(this).get(HomeViewModel::class.java)
+        secretTapTracker = SecretTapTracker {
+            if (findNavController().currentDestination?.id != R.id.dashboardFragment) {
+                findNavController().navigate(R.id.dashboardFragment)
+            }
+        }
         return binding.root
     }
 
@@ -55,24 +54,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun handleSecretTap() {
-        val now = SystemClock.elapsedRealtime()
-        if (now - secretTapStart > SECRET_TAP_WINDOW_MS) {
-            secretTapCount = 0
-            secretTapStart = now
-        }
-
-        if (secretTapCount == 0) {
-            secretTapStart = now
-        }
-
-        secretTapCount += 1
-        if (secretTapCount >= SECRET_TAP_TARGET) {
-            secretTapCount = 0
-            secretTapStart = 0L
-            if (findNavController().currentDestination?.id != R.id.dashboardFragment) {
-                findNavController().navigate(R.id.dashboardFragment)
-            }
-        }
+        secretTapTracker.onTap()
     }
 
     private fun renderRecentTransactions(transactions: List<BankTransaction>) {
@@ -100,8 +82,9 @@ class HomeFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        secretTapCount = 0
-        secretTapStart = 0L
+        if (::secretTapTracker.isInitialized) {
+            secretTapTracker.reset()
+        }
         _binding = null
     }
 }

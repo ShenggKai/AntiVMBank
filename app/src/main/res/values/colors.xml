@@ -6,6 +6,11 @@
     <color name="bank_primary_variant">#0F2434</color>
     <color name="bank_secondary">#4F7D73</color>
     <color name="bank_accent">#C58B44</color>
+    <color name="bank_group_build">#2E6E9E</color>
+    <color name="bank_group_artifact">#C58B44</color>
+    <color name="bank_group_hardware">#2F8D7E</color>
+    <color name="bank_group_runtime">#B85C4B</color>
+    <color name="bank_group_telephony">#5D7F49</color>
     <color name="bank_text_primary">#16222D</color>
     <color name="bank_text_secondary">#667380</color>
     <color name="bank_success">#1F7A5A</color>

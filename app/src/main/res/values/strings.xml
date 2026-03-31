@@ -35,6 +35,7 @@
     <string name="security_block_title">Thiết bị không an toàn</string>
     <string name="security_block_message">Ứng dụng đã tạm dừng để bảo vệ dữ liệu và giao dịch của bạn.</string>
     <string name="security_block_close">Đóng ứng dụng</string>
+    <string name="security_block_icon_desc">Biểu tượng cảnh báo bảo mật</string>
     <string name="dashboard_title">Anti-VM Dashboard</string>
     <string name="dashboard_state_loading">Đang tải trạng thái bảo mật...</string>
     <string name="dashboard_score_loading">--</string>
@@ -44,11 +45,13 @@
     <string name="dashboard_breakdown_title">Breakdown by group</string>
     <string name="dashboard_logs_title">Detailed checks</string>
     <string name="dashboard_logs_empty">Chưa có log nào</string>
-    <string name="dashboard_state_format">Scan %1$d ms • Disabled: %2$s • Bypass: %3$s</string>
+    <string name="dashboard_state_format">Scan %1$d ms • Hard rule: %2$s • Strong: %3$d • Weak: %4$d • Disabled: %5$s • Bypass: %6$s</string>
     <string name="dashboard_flag_enabled">ON</string>
     <string name="dashboard_flag_disabled">OFF</string>
     <string name="dashboard_flag_bypass_on">ON</string>
     <string name="dashboard_flag_bypass_off">OFF</string>
+    <string name="dashboard_flag_yes">YES</string>
+    <string name="dashboard_flag_no">NO</string>
     <string name="dashboard_level_safe">SAFE</string>
     <string name="dashboard_level_suspicious">SUSPICIOUS</string>
     <string name="dashboard_level_high">HIGH RISK</string>
@@ -58,7 +61,7 @@
     <string name="dashboard_group_runtime">Runtime</string>
     <string name="dashboard_group_telephony">Telephony</string>
     <string name="dashboard_group_format">%1$s: %2$.2f</string>
-    <string name="dashboard_check_details_format">group=%1$s • result=%2$s • score=%3$s • weight=%4$s • %5$d ms</string>
+    <string name="dashboard_check_details_format">group=%1$s • strength=%2$s • result=%3$s • score=%4$s • weight=%5$s • %6$d ms</string>
     <string name="dashboard_action_bypass">Bypass / Continue</string>
     <string name="dashboard_action_bypass_active">Bypass active</string>
     <string name="dashboard_action_disable">Disable Anti-VM</string>

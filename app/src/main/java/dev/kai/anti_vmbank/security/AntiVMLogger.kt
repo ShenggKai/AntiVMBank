@@ -40,6 +40,10 @@ object AntiVMLogger {
         root.put("blocked", blocked)
         root.put("disabled", disabled)
         root.put("bypass_enabled", bypassEnabled)
+        root.put("triggered_hard_rule", triggeredHardRule)
+        root.put("hard_rule_reason", hardRuleReason ?: JSONObject.NULL)
+        root.put("strong_signal_count", strongSignalCount)
+        root.put("weak_signal_count", weakSignalCount)
 
         val groupsArray = JSONArray()
         groups.forEach { group ->
@@ -73,6 +77,8 @@ object AntiVMLogger {
             put("score", score)
             put("weight", weight)
             put("time_ms", timeMs)
+            put("signal_strength", signalStrength.name)
+            put("hard_rule", hardRule)
         }
     }
 
@@ -100,7 +106,11 @@ object AntiVMLogger {
             durationMs = optLong("duration_ms", 0L),
             blocked = optBoolean("blocked", false),
             disabled = optBoolean("disabled", false),
-            bypassEnabled = optBoolean("bypass_enabled", false)
+            bypassEnabled = optBoolean("bypass_enabled", false),
+            triggeredHardRule = optBoolean("triggered_hard_rule", false),
+            hardRuleReason = if (isNull("hard_rule_reason")) null else optString("hard_rule_reason").takeIf { it.isNotBlank() && it != "null" },
+            strongSignalCount = optInt("strong_signal_count", checks.count { it.signalStrength == SignalStrength.STRONG && it.result }),
+            weakSignalCount = optInt("weak_signal_count", checks.count { it.signalStrength == SignalStrength.WEAK && it.result })
         )
     }
 
@@ -111,7 +121,9 @@ object AntiVMLogger {
             result = optBoolean("result", false),
             score = optDouble("score", 0.0),
             weight = optDouble("weight", 0.0),
-            timeMs = optLong("time_ms", 0L)
+            timeMs = optLong("time_ms", 0L),
+            signalStrength = SignalStrength.valueOf(optString("signal_strength", SignalStrength.WEAK.name)),
+            hardRule = optBoolean("hard_rule", false)
         )
     }
 

@@ -11,11 +11,11 @@ data class ScoringSnapshot(
 object RiskScorer {
 
     private val groupWeights = linkedMapOf(
-        DetectionGroup.BUILD to 0.35,
-        DetectionGroup.ARTIFACT to 0.25,
-        DetectionGroup.HARDWARE to 0.20,
-        DetectionGroup.RUNTIME to 0.10,
-        DetectionGroup.TELEPHONY to 0.10
+        DetectionGroup.BUILD to 0.50,
+        DetectionGroup.ARTIFACT to 0.12,
+        DetectionGroup.HARDWARE to 0.16,
+        DetectionGroup.RUNTIME to 0.11,
+        DetectionGroup.TELEPHONY to 0.11
     )
 
     fun score(checks: List<DetectionCheckResult>): ScoringSnapshot {
